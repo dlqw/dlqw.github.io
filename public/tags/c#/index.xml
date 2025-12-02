@@ -6,8 +6,15 @@
     <description>Recent content in C# on rdququ&#39;s Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 08 Nov 2025 02:18:02 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 02 Dec 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/c%23/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cil&amp;C# 01: Common Language Infrastructure</title>
+      <link>http://localhost:1313/docs/posts/cil_01/</link>
+      <pubDate>Tue, 02 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/posts/cil_01/</guid>
+      <description>&lt;h1 id=&#34;cilc-01-common-language-infrastructure&#34;&gt;Cil&amp;amp;C# 01: Common Language Infrastructure&lt;a class=&#34;anchor&#34; href=&#34;#cilc-01-common-language-infrastructure&#34;&gt;#&lt;/a&gt;&lt;/h1&gt;&#xD;&#xA;&lt;p&gt;大家好，我将会在未来发布一系列关于 &lt;strong&gt;CIL (Common Intermediate Language)&lt;/strong&gt; 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。&lt;/p&gt;&#xA;&lt;p&gt;作为前言，本文将首先讨论 &lt;strong&gt;CLI&lt;/strong&gt; 及其定义。&lt;/p&gt;&#xA;&lt;h2 id=&#34;什么是-cli&#34;&gt;什么是 CLI？&lt;a class=&#34;anchor&#34; href=&#34;#%e4%bb%80%e4%b9%88%e6%98%af-cli&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;&lt;strong&gt;CLI (Common Language Infrastructure)&lt;/strong&gt; 即通用语言基础架构，是由 &lt;strong&gt;ECMA-335&lt;/strong&gt; 定义的一套技术规范。&lt;/p&gt;&#xA;&lt;p&gt;其旨在构建一个能运行多种高级语言所编写应用程序的环境，并确保无需针对特定平台重写代码，即可在各种不同的系统环境中运行。&lt;/p&gt;&#xA;&lt;p&gt;目前较知名的 CLI 语言包括：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;C#&lt;/li&gt;&#xA;&lt;li&gt;F#&lt;/li&gt;&#xA;&lt;li&gt;C++/CLI&lt;/li&gt;&#xA;&lt;li&gt;PowerShell&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;CLI 的基础架构部分定义了三个核心组件：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;CLS (Common Language Specification)&lt;/strong&gt;：通用语言规范&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;CTS (Common Type System)&lt;/strong&gt;：通用类型系统&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;VES (Virtual Execution System)&lt;/strong&gt;：虚拟执行系统&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;事实上，遵循 CLI 这套标准的高级语言，通常会被编译为名为 &lt;strong&gt;CIL&lt;/strong&gt; 的低级汇编语言，并被 VES 处理——无论是解释执行，还是生成目标平台的 Native 代码。&lt;/p&gt;&#xA;&lt;p&gt;下面我们会更详细地介绍 CLI 的架构与工作细节。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;1-cls-common-language-specification&#34;&gt;1. CLS (Common Language Specification)&lt;a class=&#34;anchor&#34; href=&#34;#1-cls-common-language-specification&#34;&gt;#&lt;/a&gt;&lt;/h2&gt;&#xD;&#xA;&lt;p&gt;作为一套规则集合，CLS 是为了&lt;strong&gt;语言互操作性&lt;/strong&gt;而设计的。标准地说，CLS 定义了 CLI 语言互操作时的“安全子集”。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Functional Programming Paradigm</title>
       <link>http://localhost:1313/docs/posts/functional_programming_paradigm/</link>

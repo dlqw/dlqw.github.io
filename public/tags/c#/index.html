@@ -19,8 +19,8 @@ https://github.com/alex-shpak/hugo-book
 
 
   <meta itemprop="name" content="C#">
-  <meta itemprop="datePublished" content="2025-03-29T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-11-08T02:18:02+08:00">
+  <meta itemprop="datePublished" content="2025-12-02T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2025-12-02T00:00:00+00:00">
 
 <title>C# | rdququ&#39;s Blog</title>
 <link rel="icon" href="/favicon.png" >
@@ -30,7 +30,7 @@ https://github.com/alex-shpak/hugo-book
 
 
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/en.search.min.1cdae00495bbcc99219040905466ac17fee903495acba54776df72d26fbf3f62.js" integrity="sha256-HNrgBJW7zJkhkECQVGasF/7pA0lay6VHdt9y0m&#43;/P2I=" crossorigin="anonymous"></script>
+  <script defer src="/en.search.min.d1e3a912d0a3d2c2b63143803a1eee1240b67d1c0ee8ec63e32798f70668ad1e.js" integrity="sha256-0eOpEtCj0sK2MUOAOh7uEkC2fRwO6Oxj4yeY9wZorR4=" crossorigin="anonymous"></script>
 
 
 <link rel="alternate" type="application/rss+xml" href="http://localhost:1313/tags/c%23/index.xml" title="rdququ's Blog" />
@@ -171,6 +171,55 @@ https://github.com/alex-shpak/hugo-book
   
   <article class="markdown book-post">
     <h2>
+      <a href="/docs/posts/cil_01/">Cil&amp;C# 01: Common Language Infrastructure</a>
+    </h2>
+    
+  <div class="flex align-center text-small book-post-date">
+    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
+    <span>December 2, 2025</span>
+  </div>
+
+
+
+  
+
+  
+  <div class="text-small">
+    
+      <a href="/tags/cil/">CIL</a>, 
+      <a href="/tags/c%23/">C#</a>
+  </div>
+  
+
+
+    <div class="book-post-content"><h1 id="cilc-01-common-language-infrastructure">Cil&amp;C# 01: Common Language Infrastructure<a class="anchor" href="#cilc-01-common-language-infrastructure">#</a></h1>
+<p>大家好，我将会在未来发布一系列关于 <strong>CIL (Common Intermediate Language)</strong> 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。</p>
+<p>作为前言，本文将首先讨论 <strong>CLI</strong> 及其定义。</p>
+<h2 id="什么是-cli">什么是 CLI？<a class="anchor" href="#%e4%bb%80%e4%b9%88%e6%98%af-cli">#</a></h2>
+<p><strong>CLI (Common Language Infrastructure)</strong> 即通用语言基础架构，是由 <strong>ECMA-335</strong> 定义的一套技术规范。</p>
+<p>其旨在构建一个能运行多种高级语言所编写应用程序的环境，并确保无需针对特定平台重写代码，即可在各种不同的系统环境中运行。</p>
+<p>目前较知名的 CLI 语言包括：</p>
+<ul>
+<li>C#</li>
+<li>F#</li>
+<li>C++/CLI</li>
+<li>PowerShell</li>
+</ul>
+<p>CLI 的基础架构部分定义了三个核心组件：</p>
+<ol>
+<li><strong>CLS (Common Language Specification)</strong>：通用语言规范</li>
+<li><strong>CTS (Common Type System)</strong>：通用类型系统</li>
+<li><strong>VES (Virtual Execution System)</strong>：虚拟执行系统</li>
+</ol>
+<p>事实上，遵循 CLI 这套标准的高级语言，通常会被编译为名为 <strong>CIL</strong> 的低级汇编语言，并被 VES 处理——无论是解释执行，还是生成目标平台的 Native 代码。</p>
+<p>下面我们会更详细地介绍 CLI 的架构与工作细节。</p>
+<hr>
+<h2 id="1-cls-common-language-specification">1. CLS (Common Language Specification)<a class="anchor" href="#1-cls-common-language-specification">#</a></h2>
+<p>作为一套规则集合，CLS 是为了<strong>语言互操作性</strong>而设计的。标准地说，CLS 定义了 CLI 语言互操作时的“安全子集”。</p></div>
+  </article>
+  
+  <article class="markdown book-post">
+    <h2>
       <a href="/docs/posts/functional_programming_paradigm/">Functional Programming Paradigm</a>
     </h2>
     
@@ -292,6 +341,11 @@ https://github.com/alex-shpak/hugo-book
       
         <li class="flex align-center">
           <a href="/tags/c%23/">C#</a>
+          <span>2</span>
+        </li>
+      
+        <li class="flex align-center">
+          <a href="/tags/cil/">CIL</a>
           <span>1</span>
         </li>
       
