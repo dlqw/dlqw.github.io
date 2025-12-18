@@ -8,7 +8,7 @@ https://github.com/alex-shpak/hugo-book
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Cil&amp;C# 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
+<meta name="description" content="CIL 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
 作为前言，本文将首先讨论 CLI 及其定义。
 什么是 CLI？#CLI (Common Language Infrastructure) 即通用语言基础架构，是由 ECMA-335 定义的一套技术规范。
 其旨在构建一个能运行多种高级语言所编写应用程序的环境，并确保无需针对特定平台重写代码，即可在各种不同的系统环境中运行。
@@ -22,8 +22,8 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
 <meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/docs/posts/cil_01/">
   <meta property="og:site_name" content="rdququ&#39;s Blog">
-  <meta property="og:title" content="Cil&C# 01: Common Language Infrastructure">
-  <meta property="og:description" content="Cil&amp;C# 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
+  <meta property="og:title" content="CIL 01: Common Language Infrastructure">
+  <meta property="og:description" content="CIL 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
 作为前言，本文将首先讨论 CLI 及其定义。
 什么是 CLI？#CLI (Common Language Infrastructure) 即通用语言基础架构，是由 ECMA-335 定义的一套技术规范。
 其旨在构建一个能运行多种高级语言所编写应用程序的环境，并确保无需针对特定平台重写代码，即可在各种不同的系统环境中运行。
@@ -36,13 +36,13 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2025-12-02T00:00:00+00:00">
-    <meta property="article:modified_time" content="2025-12-02T00:00:00+00:00">
+    <meta property="article:modified_time" content="2025-12-02T15:10:26+08:00">
     <meta property="article:tag" content="CIL">
     <meta property="article:tag" content="C#">
 
 
-  <meta itemprop="name" content="Cil&C# 01: Common Language Infrastructure">
-  <meta itemprop="description" content="Cil&amp;C# 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
+  <meta itemprop="name" content="CIL 01: Common Language Infrastructure">
+  <meta itemprop="description" content="CIL 01: Common Language Infrastructure#大家好，我将会在未来发布一系列关于 CIL (Common Intermediate Language) 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。
 作为前言，本文将首先讨论 CLI 及其定义。
 什么是 CLI？#CLI (Common Language Infrastructure) 即通用语言基础架构，是由 ECMA-335 定义的一套技术规范。
 其旨在构建一个能运行多种高级语言所编写应用程序的环境，并确保无需针对特定平台重写代码，即可在各种不同的系统环境中运行。
@@ -52,11 +52,11 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
 下面我们会更详细地介绍 CLI 的架构与工作细节。
 1. CLS (Common Language Specification)#作为一套规则集合，CLS 是为了语言互操作性而设计的。标准地说，CLS 定义了 CLI 语言互操作时的“安全子集”。">
   <meta itemprop="datePublished" content="2025-12-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-12-02T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2025-12-02T15:10:26+08:00">
   <meta itemprop="wordCount" content="232">
   <meta itemprop="keywords" content="CIL,C#">
 
-<title>Cil&amp;C# 01: Common Language Infrastructure | rdququ&#39;s Blog</title>
+<title>CIL 01: Common Language Infrastructure | rdququ&#39;s Blog</title>
 <link rel="icon" href="/favicon.png" >
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="http://localhost:1313/docs/posts/cil_01/">
@@ -64,7 +64,7 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
 
 
   <script defer src="/fuse.min.js"></script>
-  <script defer src="/en.search.min.d1e3a912d0a3d2c2b63143803a1eee1240b67d1c0ee8ec63e32798f70668ad1e.js" integrity="sha256-0eOpEtCj0sK2MUOAOh7uEkC2fRwO6Oxj4yeY9wZorR4=" crossorigin="anonymous"></script>
+  <script defer src="/en.search.min.428f9c943c725181db9e4ce9f01a19a6a394d7698ddec822bfb7316db61c3efe.js" integrity="sha256-Qo&#43;clDxyUYHbnkzp8BoZpqOU12mN3sgiv7cxbbYcPv4=" crossorigin="anonymous"></script>
 
 
 
@@ -187,7 +187,7 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
     <img src="/icons/menu.svg" class="book-icon" alt="Menu" />
   </label>
 
-  <h3>Cil&amp;C# 01: Common Language Infrastructure</h3>
+  <h3>CIL 01: Common Language Infrastructure</h3>
 
   <label for="toc-control">
     
@@ -227,7 +227,7 @@ CLS (Common Language Specification)：通用语言规范 CTS (Common Type System
 
       
       
-  <article class="markdown book-article"><h1 id="cilc-01-common-language-infrastructure">Cil&amp;C# 01: Common Language Infrastructure<a class="anchor" href="#cilc-01-common-language-infrastructure">#</a></h1>
+  <article class="markdown book-article"><h1 id="cil-01-common-language-infrastructure">CIL 01: Common Language Infrastructure<a class="anchor" href="#cil-01-common-language-infrastructure">#</a></h1>
 <p>大家好，我将会在未来发布一系列关于 <strong>CIL (Common Intermediate Language)</strong> 的讨论内容。我们将从 C# 语言的视角出发，逐步揭示 CLI 高级语言的运行秘密，并最终与大家共同掌握对 CIL 的基础读写能力。</p>
 <p>作为前言，本文将首先讨论 <strong>CLI</strong> 及其定义。</p>
 <h2 id="什么是-cli">什么是 CLI？<a class="anchor" href="#%e4%bb%80%e4%b9%88%e6%98%af-cli">#</a></h2>
