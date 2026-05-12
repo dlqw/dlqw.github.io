@@ -1,0 +1,69 @@
+backend:
+  name: github
+  repo: dlqw/dlqw.github.io
+  branch: main
+
+media_folder: static/img
+public_folder: /img
+
+locale: zh
+
+collections:
+  - name: posts
+    label: 文章
+    folder: content/docs/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD }
+      - { label: 权重, name: weight, widget: number, value_type: int, default: 1 }
+      - { label: 标签, name: tags, widget: list, allow_add: true }
+      - { label: 预览, name: preview, widget: boolean, default: true, required: false }
+      - { label: 预览字数, name: previewChars, widget: number, value_type: int, default: 200, required: false }
+      - { label: 隐藏, name: bookHidden, widget: boolean, default: false, required: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: archive_posts
+    label: 归档文章
+    folder: content/docs/archive_posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD }
+      - { label: 权重, name: weight, widget: number, value_type: int, default: 1 }
+      - { label: 标签, name: tags, widget: list, allow_add: true, required: false }
+      - { label: 隐藏, name: bookHidden, widget: boolean, default: false, required: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: pages
+    label: 页面
+    files:
+      - label: 首页 (About)
+        name: home
+        file: content/_index.md
+        fields:
+          - { label: 日期, name: date, widget: datetime, required: false }
+          - { label: 正文, name: body, widget: markdown }
+      - label: 博客
+        name: blog
+        file: content/docs/blog.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 权重, name: weight, widget: number, value_type: int, required: false }
+          - { label: 正文, name: body, widget: markdown }
+      - label: 链接
+        name: links
+        file: content/docs/links.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 权重, name: weight, widget: number, value_type: int, required: false }
+          - { label: 正文, name: body, widget: markdown }
+      - label: 归档
+        name: archive
+        file: content/docs/archive.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 权重, name: weight, widget: number, value_type: int, required: false }
+          - { label: 正文, name: body, widget: markdown }
