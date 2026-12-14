@@ -1,0 +1,17 @@
+{{ define "main" }}
+  {{ if in (slice "/docs/posts" "/docs/archive_posts") .Parent.Path }}
+    {{ partial "article" . }}
+  {{ else }}
+    <section class="page {{ .File.ContentBaseName }}">
+      <h1>{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+      {{ if eq .Path "/docs/blog" }}
+        <div class="section-head">
+          <h2>From the archive</h2>
+          <a href="{{ (site.GetPage "/docs/archive").RelPermalink }}">Archive {{ partial "icon" "arrow" }}</a>
+        </div>
+        {{ range (site.GetPage "/docs/archive_posts").RegularPagesRecursive.ByDate.Reverse }}{{ partial "row" . }}{{ end }}
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

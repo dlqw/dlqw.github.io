@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="intro">
+    <h1>rdququ</h1>
+    {{ .Content }}
+    <div class="social">
+      {{ range slice "GitHub" "Email" "Bilibili" "YouTube" }}
+        <a href="{{ index site.Params.social (lower .) }}">{{ partial "icon" . }}{{ . }}</a>
+      {{ end }}
+    </div>
+  </div>
+  <div class="machine" aria-hidden="true">{{ partial "workstation.svg" . }}</div>
+</section>
+<section class="latest">
+  <div class="section-head">
+    <h2>Latest posts</h2>
+    <a href="{{ (site.GetPage "/docs/blog").RelPermalink }}">All posts {{ partial "icon" "arrow" }}</a>
+  </div>
+  {{ range first 5 (partial "posts" .) }}
+    {{ partial "row" . }}
+  {{ end }}
+</section>
+{{ end }}

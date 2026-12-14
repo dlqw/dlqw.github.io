@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="page">
+  <a class="back" href="{{ .Parent.RelPermalink }}">{{ partial "icon" "arrow" }}{{ .Parent.Title }}</a>
+  <h1>{{ .Title }}</h1>
+  {{ range .RegularPages.ByDate.Reverse }}{{ partial "row" . }}{{ end }}
+</section>
+{{ end }}

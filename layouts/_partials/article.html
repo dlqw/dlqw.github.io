@@ -1,0 +1,31 @@
+{{ $archive := eq .Parent.Path "/docs/archive_posts" }}
+{{ $section := site.GetPage (cond $archive "/docs/archive" "/docs/blog") }}
+{{ $toc := and (.Param "bookToC") (gt (len .Fragments.Headings) 0) }}
+<article class="page article">
+  <header>
+    <a class="back" href="{{ $section.RelPermalink }}">{{ partial "icon" "arrow" }}{{ $section.Title }}</a>
+    <h1>{{ .Title }}</h1>
+    <div class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <span>{{ .ReadingTime }} min read</span>
+      <div class="tags">{{ partial "tags" . }}</div>
+    </div>
+  </header>
+  <div class="reading" lang="zh-Hans">
+    {{ if $toc }}
+      <aside class="toc">
+        <details open><summary lang="en">On this page</summary>{{ .TableOfContents }}</details>
+      </aside>
+    {{ end }}
+    <div class="prose">
+      {{ .Content }}
+      {{ if and (.Param "bookComments") (not hugo.IsServer) (findRE "^[a-zA-Z0-9-]+$" site.Config.Services.Disqus.Shortname) }}
+        {{ partial "docs/comments" . }}
+      {{ end }}
+    </div>
+  </div>
+  <nav class="adjacent" aria-label="Other posts">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>Previous</small>{{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>Next</small>{{ .Title }}</a>{{ end }}
+  </nav>
+</article>

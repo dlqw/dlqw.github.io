@@ -4,8 +4,4 @@ draft = false
 title = 'Archive'
 +++
 
-## Archive
-
-Past bytes for curious minds.
-
 {{< list_md path="/docs/archive_posts">}}

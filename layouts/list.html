@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="page">
+  <h1>{{ if eq .Path "/docs" }}All posts{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ .Content }}
+  {{ if eq .Kind "taxonomy" }}
+    <div class="tags">{{ range .Pages }}<a href="{{ .RelPermalink }}">{{ .Title }} · {{ len .Pages }}</a>{{ else }}<p>No entries yet.</p>{{ end }}</div>
+  {{ else }}
+    {{ $pages := .RegularPagesRecursive.ByDate.Reverse }}
+    {{ if eq .Path "/docs" }}{{ $pages = partial "posts" . }}{{ end }}
+    {{ range $pages }}{{ partial "row" . }}{{ else }}<a class="back" href="{{ site.Home.RelPermalink }}">Home {{ partial "icon" "arrow" }}</a>{{ end }}
+  {{ end }}
+</section>
+{{ end }}

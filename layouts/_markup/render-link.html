@@ -1,0 +1,10 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $href = partial "docs/links/portable-link" . -}}
+{{- end -}}
+{{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") (eq $href .Destination) (not $url.Host) -}}
+  {{- .Text | safeHTML -}}
+{{- else -}}
+  <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

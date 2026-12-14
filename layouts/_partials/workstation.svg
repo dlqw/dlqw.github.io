@@ -1,0 +1,109 @@
+<svg viewBox="0 0 440 366" fill="#f6f5ef" stroke="#202126" stroke-width="3.5" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#191c20" stroke="none" d="M0 0h1.3v1.3H0zm2 2h1.3v1.3H2z"/>
+    </pattern>
+    <pattern id="lines" width="1" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#515457" stroke-width="1" d="M0 0h1"/>
+    </pattern>
+    <pattern id="vents" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path stroke-width="3" d="M2 0v8"/>
+    </pattern>
+    <g id="key" stroke-width="1.65">
+      <path d="M0 0h10v9H0z" fill="#858586"/>
+      <path d="M0 3h10v7H0z"/>
+    </g>
+    <g id="keys">
+      {{ range seq 0 13 }}<use href="#key" x="{{ mul . 12 }}"/>{{ end }}
+    </g>
+    <path id="case" d="M0 6H3V3H6V0H166V3H169V6H172V133H169V136H166V139H6V136H3V133H0Z"/>
+  </defs>
+
+  <!-- Ground shadow and cables -->
+  <path d="m32 304 78-58 225-53 59 32-149 79-10 23 45 10-73 22Z" fill="var(--shadow)" stroke="none"/>
+  <path class="cables" d="M338 220c58-28 93 2 61 31s-65 14-69 42M138 241c-14 48-117 26-91-9 9-12 29-5 43-12" stroke-width="5" fill="none"/>
+  <path d="M338 219c58-28 93 2 61 31s-65 14-69 42" fill="none" stroke="#88898b" stroke-width="1"/>
+
+  <!-- Desktop chassis -->
+  <path d="m73 218 106-53 194 41-106 53Z"/>
+  <path d="m267 259 106-53v36l-106 53Z" fill="#a9a8a5"/>
+  <path d="m269 260 103-52v32l-103 52Z" stroke="none" fill="url(#dots)"/>
+  <g transform="matrix(1 -.5 0 1 267 259)">
+    <path d="M12 0v36M90 0v36" stroke-width="2"/>
+    <path d="M31 10h48v16H31z" fill="url(#vents)" stroke="none"/>
+    <path d="M8 36v5h16v-5m53 0v5h16v-5" fill="#202126"/>
+  </g>
+  <g transform="matrix(1 .21 0 1 73 218)">
+    <path d="M10 36v5h21v-5m130 0v5h21v-5" fill="#202126"/>
+    <path d="M0 0h194v36H0z" fill="#e1e0db"/>
+    <path stroke="white" d="M2 3h190"/>
+    <path stroke="#959591" stroke-width="4" d="M2 32h190"/>
+    <path d="M11 10h16v15H11z" stroke-width="2.5" fill="#ff512e"/>
+    <path d="M15 13h8" stroke="#ffad8b" stroke-width="2"/>
+    <path d="M36 12h23m-23 5h16m-16 5h9" stroke-width="2.5"/>
+    <path d="M103 5h81v23h-81z" fill="#bcbcb7" stroke-width="2.5"/>
+    <path d="M110 11h65v4h-65zM162 20h12v2h-12z" stroke-width="1"/>
+    <path d="M114 21h6" stroke="#fa4d28" stroke-width="3"/>
+  </g>
+
+  <!-- Monitor foot and the tapered rear housing -->
+  <path d="m103 214 52-27 172 24v9l-74 33-150-31Z" fill="#969692"/>
+  <path d="m103 213 69-34 155 32-74 34Z" fill="#d0d0cb"/>
+  <path d="m122 197 123 22 61-25v20l-61 26-123-26Z" fill="#202126"/>
+  <path d="m98 60 80-40h6l151 32 9 7-86 44Z" fill="#faf9f4"/>
+  <path d="m133 44 150 32m-133-40 148 31" stroke-width="1.6"/>
+  <path d="m168 36 113 24m-106-28 113 24m-106-28 113 24" stroke-width="2"/>
+  <path d="m259 99 82-43 5 5v122l-5 8-85 43Z" fill="#b9b9b6"/>
+  <g transform="matrix(1 -.5 0 1 262 97)">
+    <path d="M1 4h27v126H1zM31 78h52v54H31Z" stroke="none" fill="url(#dots)"/>
+    <path d="M15 -1v135M28 0v132" stroke-width="2.3"/>
+    <path d="M18 0v132" stroke="#efefe6" stroke-width="2"/>
+    <path d="M37 14h38v44H37zM37 94h38v23H37z" stroke="none" fill="url(#vents)"/>
+    <path d="M33 69h46m-46 5h46" stroke-width="1.8"/>
+  </g>
+
+  <!-- CRT bezel, glass and shell controls -->
+  <g transform="matrix(1 .21 0 1 90 60)">
+    <use href="#case" fill="#e4e3dd"/>
+    <path d="M4 130V7H7V4h157" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M6 134h157v-3h4V7" stroke="#b1b0ad" stroke-width="5" fill="none"/>
+    <path d="M14 22 23 13h126l9 9v80l-9 10H23l-9-10Z" fill="#9c9c99" stroke-width="2.5"/>
+    <path d="m16 101 9-9L142 30l14-8v79l-8 9H24Z" fill="#fff" stroke="none"/>
+    <path d="M22 30q0-9 11-10 53-3 106 0 11 1 11 10 3 32 0 64-1 9-11 10-53 3-106 0-10-1-11-10-3-32 0-64Z" fill="#24272a"/>
+    <path d="M24 31q0-9 10-9h104q10 0 10 9v62q0 9-10 9H34q-10 0-10-9Z" fill="url(#lines)" stroke="none"/>
+    <path d="M29 54V33h3v-4h5v-2h35" stroke="#67696a" fill="none" stroke-width="3"/>
+    <g class="terminal" stroke="none">
+      <path d="M55 46h7v5h6v5h6v5h6v6h-6v5h-6v5h-6v5h-7v-8h5v-5h6v-5h5v-1h-5v-5h-6v-5h-5Z" fill="#faf9ee"/>
+      <path class="cursor" d="M84 75h29v7H84Z" fill="#ff582d"/>
+    </g>
+    <image class="sprite" href="{{ "mark.svg" | relURL }}" x="62" y="38" width="48" height="48" opacity="0"/>
+    <rect class="scan" x="26" y="24" width="120" height="4" fill="#fff" stroke="none" opacity="0"/>
+    <path d="M15 120h11v8H15Z" fill="#ff512e" stroke-width="1.7"/>
+    <path d="M30 122h19m-19 4h12" stroke-width="2"/>
+    <path d="M121 124h6m4 0h6" stroke-width="3"/>
+    <path d="M144 119h13v9h-13z" stroke-width="2" fill="#aaa"/>
+  </g>
+
+  <!-- Mechanical keyboard -->
+  <path d="m16 297 202 42v10L16 307Z" fill="#cccac5"/>
+  <path d="m218 339 61-30v10l-61 30Z" fill="#888987"/>
+  <g transform="matrix(1 .21 1 -.5 16 297)">
+    <path d="M0 0h202v61H0z"/>
+    <path d="M7 6h188v48H7z" fill="#363639" stroke-width="2"/>
+    <use href="#keys" x="11" y="43"/>
+    <use href="#keys" x="11" y="31"/>
+    <use href="#keys" x="11" y="19"/>
+    <g stroke-width="1.7">
+      <path d="M179 43h14v10h-14zm0-12h14v10h-14zM155 19h38v10h-38Z" fill="#cccac4"/>
+      <path d="M11 43h11v10H11zM170 19h23v10h-23z" fill="#fa522d"/>
+      <path d="M11 7h18v10H11zm20 0h18v10H31zm20 0h88v10H51zm90 0h15v10h-15zm17 0h16v10h-16zm18 0h17v10h-17Z"/>
+    </g>
+  </g>
+
+  <!-- Two-button mouse -->
+  <g transform="translate(22 8)">
+  <path d="m273 306 16-14 38 3v9l-15 14-11 2-24-5-4-4Z" fill="#91918f"/>
+  <path d="m273 306 18-22 8-4 21 4 7 11-16 14-11 3Z"/>
+  <path d="m282 295 34 7m-16-4 12-15" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

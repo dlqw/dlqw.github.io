@@ -11,7 +11,4 @@ weight: 1
 # bookIcon: ''
 ---
 
-## Blog
-
 {{< list_md path="/docs/posts">}}
-<!-- {{< list_md path="/docs/archive_posts">}} -->

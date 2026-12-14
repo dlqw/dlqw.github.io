@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark" } catch {}</script>
+  {{ with resources.Get "site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}"></script>
+  {{ end }}
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  {{ $current := . }}
+  {{ if .Parent }}{{ if eq .Parent.Path "/docs/posts" }}{{ $current = site.GetPage "/docs/blog" }}{{ else if eq .Parent.Path "/docs/archive_posts" }}{{ $current = site.GetPage "/docs/archive" }}{{ end }}{{ end }}
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "mark.svg" | relURL }}" width="32" height="32" alt="">rdququ</a>
+      <nav aria-label="Main">
+        {{ range slice "/" "/docs/blog" "/docs/archive" "/docs/links" "/docs/about" }}
+          {{ with site.GetPage . }}
+            <a href="{{ .RelPermalink }}" {{ if eq $current . }}aria-current="page"{{ end }}>{{ if .IsHome }}Home{{ else }}{{ .Title }}{{ end }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+      <div class="tools">
+        {{ if site.Params.BookSearch }}<button id="find" aria-label="Search" title="Search (Ctrl + K)" aria-haspopup="dialog">{{ partial "icon" "search" }}</button>{{ end }}
+        <button id="theme" aria-label="Dark mode" title="Toggle dark mode">{{ partial "icon" "moon" }}{{ partial "icon" "sun" }}</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap foot">
+    <span>© {{ now.Year }} rdququ</span>
+    <a href="{{ "index.xml" | relURL }}">RSS {{ partial "icon" "external" }}</a>
+    <a href="#top">Back to top {{ partial "icon" "arrow" }}</a>
+  </footer>
+  {{ if site.Params.BookSearch }}{{ partialCached "search" site.Home }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,19 @@
+{{ $index := slice }}
+{{ range site.RegularPages }}
+  {{ if not .Params.bookSearchExclude }}
+    {{ $body := "" }}
+    {{ if not (in (slice "/docs/blog" "/docs/archive") .Path) }}
+      {{ $body = .Plain | htmlUnescape | replaceRE "\\s+" " " }}
+    {{ end }}
+    {{ $index = $index | append (dict "title" .Title "url" .RelPermalink "tags" .Params.tags "body" $body) }}
+  {{ end }}
+{{ end }}
+{{ $data := resources.FromString "search.json" ($index | jsonify) | fingerprint }}
+<dialog id="search" aria-label="Search" data-index="{{ $data.RelPermalink }}">
+  <div class="query">
+    {{ partial "icon" "search" }}
+    <input type="search" aria-label="Search the blog" placeholder="Search titles, tags and text…" autofocus>
+    <button aria-label="Close search">{{ partial "icon" "close" }}</button>
+  </div>
+  <div id="results" aria-live="polite"></div>
+</dialog>

@@ -1,0 +1,3 @@
+{{ $recent := (site.GetPage "/docs/posts").RegularPagesRecursive }}
+{{ $older := (site.GetPage "/docs/archive_posts").RegularPagesRecursive }}
+{{ return (union $recent $older).ByDate.Reverse }}

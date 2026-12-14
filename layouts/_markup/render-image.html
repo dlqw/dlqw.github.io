@@ -1,0 +1,9 @@
+{{- $src := .Destination -}}
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $src = partial "docs/links/portable-image" . -}}
+{{- end -}}
+{{- if and (eq $src .Destination) (strings.Contains .Text "图片已失效") -}}
+  <span class="missing-image">{{ .Text }}</span>
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ .Text | plainify }}" loading="lazy" {{ with .Title }}title="{{ . }}"{{ end }}>
+{{- end -}}

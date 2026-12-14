@@ -1,5 +1,6 @@
 baseURL = 'https://rdququ.top/'
 languageCode = 'en-us'
+hasCJKLanguage = true
 title = "rdququ's Blog"
 theme = "hugo-book"
 
@@ -17,3 +18,12 @@ enableGitInfo = true
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+
+[params.social]
+  github = "https://github.com/dlqw"
+  email = "mailto:quxinyue.dev@gmail.com"
+  bilibili = "https://space.bilibili.com/1129147927"
+  youtube = "https://www.youtube.com/@rdququ"
+
+[markup.highlight]
+  style = "github-dark"

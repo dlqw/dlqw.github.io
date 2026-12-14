@@ -11,8 +11,6 @@ weight: 3
 # bookIcon: ''
 ---
 
-## Links
-
 ### Individuals
 
 {{< friends name="594飞飘的个人博客" url="https://feipiao594.github.io/" >}}

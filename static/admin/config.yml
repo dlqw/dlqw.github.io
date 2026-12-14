@@ -40,10 +40,17 @@ collections:
   - name: pages
     label: 页面
     files:
-      - label: 首页 (About)
+      - label: 首页
         name: home
         file: content/_index.md
         fields:
+          - { label: 日期, name: date, widget: datetime, required: false }
+          - { label: 正文, name: body, widget: markdown }
+      - label: 个人介绍
+        name: about
+        file: content/docs/about.md
+        fields:
+          - { label: 标题, name: title, widget: string }
           - { label: 日期, name: date, widget: datetime, required: false }
           - { label: 正文, name: body, widget: markdown }
       - label: 博客

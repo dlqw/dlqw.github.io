@@ -1,0 +1,7 @@
+{{ $duplicate := and (eq .Level 1) (eq (.Text | plainify) .Page.Title) }}
+{{ if $duplicate }}
+<span id="{{ .Anchor }}"></span>
+{{ else }}
+{{ $level := math.Max 2 .Level | int }}
+<h{{ $level }} id="{{ .Anchor }}">{{ .Text }}<a class="anchor" href="#{{ .Anchor }}" aria-label="Permalink">#</a></h{{ $level }}>
+{{ end }}
