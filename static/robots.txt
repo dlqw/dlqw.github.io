@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rdququ.top/sitemap.xml
+Sitemap: https://rdququ.top/Eidosc/sitemap.xml

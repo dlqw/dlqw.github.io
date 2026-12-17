@@ -130,6 +130,12 @@ main { flex: 1 }
   opacity: .48;
   z-index: -1;
 }
+.projects { margin-bottom: 52px }
+.project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px }
+.project-list article { display: flex; flex-direction: column; gap: 12px }
+.project-list h3 { font-size: 21px; letter-spacing: -.025em }
+.project-list p { color: var(--muted); line-height: 1.6; font-size: 16px }
+.project-list .social { margin-top: auto; padding-top: 4px }
 .section-head { justify-content: space-between; padding: 0 0 19px }
 .section-head h2, .links .prose h3 {
   font-size: 25px;
