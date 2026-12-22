@@ -432,7 +432,7 @@ Note: Depth buffer access requires depth buffer to be enabled on the active  <st
 
           </div>
           
-    <div class="comments" id="gitalk-container"></div>
+    <div class="comments"><a href="https://github.com/dlqw/BlogComments/issues/31">在 GitHub 上查看或参与讨论</a></div>
 
 <script>
   window.addEventListener('tabs:register', () => {
@@ -670,25 +670,7 @@ $(document).ready(function() {
 
   
 
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
 
-<script>
-NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
-  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
-    var gitalk = new Gitalk({
-      clientID    : '2b72d9fa7fcc851ff3a5',
-      clientSecret: '',
-      repo        : 'BlogComments',
-      owner       : 'dlqw',
-      admin       : ['dlqw'],
-      id          : '25ba84478473ee9291a23b98706542c4',
-        language: 'zh-CN',
-      distractionFreeMode: true
-    });
-    gitalk.render('gitalk-container');
-  }, window.Gitalk);
-});
-</script>
 
 </body>
 </html>

@@ -441,7 +441,7 @@ to represent a 2D image plus a depth map, which is also called 2.5D in certain a
 
           </div>
           
-    <div class="comments" id="gitalk-container"></div>
+    <div class="comments"><a href="https://github.com/dlqw/BlogComments/issues/18">在 GitHub 上查看或参与讨论</a></div>
 
 <script>
   window.addEventListener('tabs:register', () => {
@@ -679,25 +679,7 @@ $(document).ready(function() {
 
   
 
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
 
-<script>
-NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
-  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
-    var gitalk = new Gitalk({
-      clientID    : '2b72d9fa7fcc851ff3a5',
-      clientSecret: '',
-      repo        : 'BlogComments',
-      owner       : 'dlqw',
-      admin       : ['dlqw'],
-      id          : '6611c536e90dcc7e8c8be910c92e8c7a',
-        language: 'zh-CN',
-      distractionFreeMode: true
-    });
-    gitalk.render('gitalk-container');
-  }, window.Gitalk);
-});
-</script>
 
 </body>
 </html>

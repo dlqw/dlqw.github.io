@@ -436,7 +436,7 @@
 
           </div>
           
-    <div class="comments" id="gitalk-container"></div>
+    <div class="comments"><a href="https://github.com/dlqw/BlogComments/issues">在 GitHub 上查看博客讨论区</a></div>
 
 <script>
   window.addEventListener('tabs:register', () => {
@@ -674,25 +674,7 @@ $(document).ready(function() {
 
   
 
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
 
-<script>
-NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
-  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
-    var gitalk = new Gitalk({
-      clientID    : '2b72d9fa7fcc851ff3a5',
-      clientSecret: '',
-      repo        : 'BlogComments',
-      owner       : 'dlqw',
-      admin       : ['dlqw'],
-      id          : '17b7c4b63ea52da67e038d4ef78c50ba',
-        language: 'zh-CN',
-      distractionFreeMode: true
-    });
-    gitalk.render('gitalk-container');
-  }, window.Gitalk);
-});
-</script>
 
 </body>
 </html>
